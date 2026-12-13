@@ -12,7 +12,7 @@
     html, body { min-height: 100%; width: 100%; }
     body {
       margin: 0;
-      padding: clamp(1rem, 5vw, 6rem);
+      padding: 1rem;
       background: #000;
       color: #fff;
       font-family: "Roboto Mono", "Courier New", monospace;
@@ -21,7 +21,7 @@
       line-height: 1.8;
       overflow-x: hidden;
     }
-    main { width: min(100%, 42rem); min-width: 0; margin: 0 auto; }
+    main { width: min(100%, 42rem); min-width: 0; margin: 0; }
     nav { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
     a, a:visited {
       display: block;
@@ -38,7 +38,7 @@
     a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
     a:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
     @media (max-width: 480px) {
-      body { padding: 1.25rem 1rem; }
+      body { padding: 1rem; }
     }
   </style>
 </head>
