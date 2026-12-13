@@ -1,0 +1,86 @@
+name: Append daily archive observations
+
+on:
+  schedule:
+    # 06:00 Asia/Manila (UTC+8). A randomized delay places the append within 06:00-07:00.
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-archive-records
+  cancel-in-progress: false
+
+jobs:
+  append-records:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out archive
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Wait for randomized publication time
+        run: python -c "import random,time; time.sleep(random.randint(0, 3599))"
+
+      - name: Append today's records
+        run: |
+          python <<'PY'
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          import random
+          import subprocess
+
+          now = datetime.now(ZoneInfo("Asia/Manila"))
+          if now.date().isoformat() < "2026-12-14":
+              print("Daily archive generation begins on 2026-12-14 (Asia/Manila).")
+              raise SystemExit(0)
+
+          date_tag = now.strftime("[ %m-%d-%y ]")
+          time_tag = now.strftime("%I:%M:%S %p")
+          numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+          iterations = ["Vainglory", "Avarice", "Anger", "Invidia", "Luxuria", "Gula", "Acedia"]
+
+          for number in range(1, 4):
+              path = Path(f"loop-{number:02d}.txt")
+              if not path.exists():
+                  raise FileNotFoundError(path)
+
+              content = path.read_text(encoding="utf-8")
+              if f"{date_tag}: Lemniscate Archive Records |" in content:
+                  print(f"{path}: today's record already exists; skipping.")
+                  continue
+
+              if not content:
+                  content = (
+                      "[ 12-12-26 ]: Lemniscate Archive Records | Test Awaiting. - [time input]\n"
+                      "[ 12-13-26 ]: Lemniscate Archive Records | Observation Link Completed. - [time input]\n"
+                  )
+
+              outcome = random.choice(["Observation Success", "Observation Failed"])
+              numeral = random.choice(numerals)
+              iteration = random.choice(iterations)
+              entry = (
+                  f"{date_tag}: Lemniscate Archive Records | {numeral} {outcome} "
+                  f"/ ITERATION {iteration} - {time_tag}"
+              )
+              path.write_text(content.rstrip("\n") + "\n" + entry + "\n", encoding="utf-8")
+              print(f"Appended to {path}: {entry}")
+
+          changed = subprocess.run(
+              ["git", "status", "--porcelain"],
+              check=True, capture_output=True, text=True
+          ).stdout.strip()
+          if changed:
+              subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+              subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+              subprocess.run(["git", "add", "loop-01.txt", "loop-02.txt", "loop-03.txt"], check=True)
+              subprocess.run(["git", "commit", "-m", f"Append archive observations for {now:%Y-%m-%d}"], check=True)
+              subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
+          else:
+              print("No new archive entries to commit.")
+          PY
