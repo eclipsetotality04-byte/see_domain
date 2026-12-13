@@ -44,9 +44,14 @@ jobs:
           time_tag = now.strftime("%I:%M:%S %p")
           numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
           iterations = ["Vainglory", "Avarice", "Anger", "Invidia", "Luxuria", "Gula", "Acedia"]
+          records = [
+              ("loop-01-[S].txt", "loop-01-[S].txt"),
+              ("loop-02-[E].txt", "loop-02-[E].txt"),
+              ("loop-03-[E].txt", "loop-03-[E].txt"),
+          ]
 
-          for number in range(1, 4):
-              path = Path(f"loop-{number:02d}.txt")
+          for filename, _ in records:
+              path = Path(filename)
               if not path.exists():
                   raise FileNotFoundError(path)
 
@@ -78,7 +83,7 @@ jobs:
           if changed:
               subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
               subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
-              subprocess.run(["git", "add", "loop-01.txt", "loop-02.txt", "loop-03.txt"], check=True)
+              subprocess.run(["git", "add", "loop-01-[S].txt", "loop-02-[E].txt", "loop-03-[E].txt"], check=True)
               subprocess.run(["git", "commit", "-m", f"Append archive observations for {now:%Y-%m-%d}"], check=True)
               subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
           else:
