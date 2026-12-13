@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Lemniscate Archive Records">
-  <title>LEMNSCATE ARCHIVE</title>
+  <meta name="description" content="Archive records">
+  <title> </title>
   <style>
     :root { color-scheme: dark; background: #000; color: #fff; }
     * { box-sizing: border-box; }
@@ -22,9 +22,6 @@
       overflow-x: hidden;
     }
     main { width: min(100%, 42rem); min-width: 0; margin: 0 auto; }
-    h1, h2 { font-size: 1rem; font-weight: 400; letter-spacing: .08em; overflow-wrap: anywhere; }
-    h1 { margin: 0 0 clamp(2rem, 7vw, 3rem); }
-    h2 { margin: 0 0 1.25rem; }
     nav { display: grid; gap: .45rem; }
     a, a:visited {
       display: inline-flex;
@@ -39,26 +36,19 @@
     }
     a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
     a:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
-    footer { margin-top: clamp(2.5rem, 8vw, 4rem); overflow-wrap: anywhere; }
     @media (max-width: 480px) {
       body { padding: 1.25rem 1rem; }
-      h1 { margin-bottom: 2rem; }
       nav { gap: .25rem; }
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>LEMNSCATE ARCHIVE</h1>
-    <section aria-labelledby="records-heading">
-      <h2 id="records-heading">AVAILABLE RECORDS</h2>
-      <nav aria-label="Archive records">
-        <a href="loop-01-[S].txt">loop-01-[S].txt</a>
-        <a href="loop-02-[E].txt">loop-02-[E].txt</a>
-        <a href="loop-03-[E].txt">loop-03-[E].txt</a>
-      </nav>
-    </section>
-    <footer>END OF DIRECTORY.</footer>
+    <nav aria-label="Archive records">
+      <a href="loop-01-[S].txt">loop-01-[S].txt</a>
+      <a href="loop-02-[E].txt">loop-02-[E].txt</a>
+      <a href="loop-03-[E].txt">loop-03-[E].txt</a>
+    </nav>
   </main>
 </body>
 </html>
