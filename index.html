@@ -22,15 +22,16 @@
       overflow-x: hidden;
     }
     main { width: min(100%, 42rem); min-width: 0; margin: 0 auto; }
-    nav { display: grid; gap: .45rem; }
+    nav { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
     a, a:visited {
-      display: inline-flex;
-      align-items: center;
+      display: block;
       width: fit-content;
-      min-height: 44px;
       max-width: 100%;
-      padding: .35rem .25rem;
+      margin: 0;
+      padding: 0;
       color: #fff;
+      font: inherit;
+      line-height: inherit;
       text-decoration: none;
       overflow-wrap: anywhere;
     }
@@ -38,7 +39,6 @@
     a:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
     @media (max-width: 480px) {
       body { padding: 1.25rem 1rem; }
-      nav { gap: .25rem; }
     }
   </style>
 </head>
