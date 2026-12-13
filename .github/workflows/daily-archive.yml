@@ -41,7 +41,7 @@ jobs:
               raise SystemExit(0)
 
           date_tag = now.strftime("[ %m-%d-%y ]")
-          time_tag = now.strftime("%I:%M:%S %p")
+          time_tag = now.strftime("%H:%M")
           numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
           iterations = ["Vainglory", "Avarice", "Anger", "Invidia", "Luxuria", "Gula", "Acedia"]
           records = [
@@ -62,8 +62,12 @@ jobs:
 
               if not content:
                   content = (
-                      "[ 12-12-26 ]: Lemniscate Archive Records | Test Awaiting. - [time input]\n"
-                      "[ 12-13-26 ]: Lemniscate Archive Records | Observation Link Completed. - [time input]\n"
+                      ("[ 12-12-26 ]: Lemniscate Archive Records | Test Awaiting. - [06:23]\\n"
+                      "[ 12-13-26 ]: Lemniscate Archive Records | Observation Link Completed. - [06:58]\\n") if filename.startswith("loop-01") else
+                     ("[ 12-12-26 ]: Lemniscate Archive Records | Test Awaiting. - [06:11]\\n"
+                      "[ 12-13-26 ]: Lemniscate Archive Records | Observation Link Completed. - [06:37]\\n") if filename.startswith("loop-02") else
+                     ("[ 12-12-26 ]: Lemniscate Archive Records | Test Awaiting. - [06:46]\\n"
+                      "[ 12-13-26 ]: Lemniscate Archive Records | Observation Link Completed. - [06:51]\\n")
                   )
 
               outcome = random.choice(["Observation Success", "Observation Failed"])
