@@ -4,51 +4,90 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Archive records">
-  <title> </title>
+  <meta name="description" content="SEE">
+  <title>SEE</title>
   <style>
-    :root { color-scheme: dark; background: #000; color: #fff; }
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; width: 100%; }
-    body {
-      margin: 0;
-      padding: 1rem;
+    :root {
+      color-scheme: dark;
       background: #000;
       color: #fff;
       font-family: "Roboto Mono", "Courier New", monospace;
-      font-size: clamp(.875rem, 2.5vw, 1rem);
-      font-weight: 400;
-      line-height: 1.8;
-      overflow-x: hidden;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
     }
-    main { width: min(100%, 42rem); min-width: 0; margin: 0; }
-    nav { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
-    a, a:visited {
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: #000;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 18px 20px;
+      background: #000;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      width: min(100%, 52rem);
+      margin: 0;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    a,
+    a:visited {
       display: block;
       width: fit-content;
       max-width: 100%;
       margin: 0;
       padding: 0;
       color: #fff;
+      background: transparent;
       font: inherit;
-      line-height: inherit;
+      line-height: 1.25;
       text-decoration: none;
-      overflow-wrap: anywhere;
     }
-    a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
-    a:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:focus-visible {
+      outline: 1px solid #fff;
+      outline-offset: 3px;
+    }
+
     @media (max-width: 480px) {
-      body { padding: 1rem; }
+      body {
+        padding: 14px;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
 <body>
   <main>
-    <nav aria-label="Archive records">
-      <a href="loop-01-[S].txt">loop-01-[S].txt</a>
-      <a href="loop-02-[E].txt">loop-02-[E].txt</a>
-      <a href="loop-03-[E].txt">loop-03-[E].txt</a>
+    <nav aria-label="SEE records">
+      <a href="./loop-01-[S].txt">loop-01-[S].txt</a>
+      <a href="./loop-02-[E].txt">loop-02-[E].txt</a>
+      <a href="./loop-03-[E].txt">loop-03-[E].txt</a>
     </nav>
   </main>
+  <!-- Document signature: ILLUSIONEDOS / LEMNISCATE / SEE -->
 </body>
 </html>
