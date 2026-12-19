@@ -8,3 +8,6 @@
 [ 18-12-26 ]: Lemniscate Archive Records | Iteration II — Avarice | Observation Failed. - [06:38]
 [ 18-12-26 ]: Lemniscate Archive Records | Iteration VI — Gula | Observation Success. - [06:26]
 [ 18-12-26 ]: Lemniscate Archive Records | Iteration VII — Acedia | Observation Failed. - [06:48]
+[ 19-12-26 ]: Lemniscate Archive Records | Iteration XI — Invidia | Observation Success. - [06:13]
+[ 19-12-26 ]: Lemniscate Archive Records | Iteration II — Avarice | Observation Failed. - [06:29]
+[ 19-12-26 ]: Lemniscate Archive Records | Iteration V — Luxuria | Observation Success. - [06:53]
